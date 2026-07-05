@@ -114,7 +114,7 @@ Here are three concrete test cases you can run in the playground UI to evaluate 
    git add .
    git commit -m "Initial commit: fifa-cup-companion ADK agent"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/fifa-cup-companion.git
+   git remote add origin https://github.com/harisamjad0158/fifa-cup-companion.git
    git push -u origin main
    ```
 
