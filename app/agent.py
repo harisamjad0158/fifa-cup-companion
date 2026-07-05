@@ -184,8 +184,10 @@ async def fifa_orchestrator_node(ctx: Context, node_input: str):
             return
         else:
             user_response = ctx.resume_inputs["approve_purchase"].strip().lower()
-            player = ctx.state.pop("pending_purchase")
-            cost = ctx.state.pop("pending_cost", 50)
+            player = ctx.state.get("pending_purchase")
+            cost = ctx.state.get("pending_cost", 50)
+            ctx.state["pending_purchase"] = None
+            ctx.state["pending_cost"] = None
             if user_response in ("yes", "y", "approve", "confirm"):
                 ctx.state["budget"] -= cost
                 ctx.state["squad"].append(player)
