@@ -1,0 +1,27 @@
+[0:00 — HOOK]
+Hello everyone. As football fans, we often have to jump between stats apps, fantasy leagues, and score simulators just to plan a draft or see how a matchup might play out. Today, I'm excited to show you how the FIFA Cup Companion brings all of this into a single, secure, and intelligent multi-agent environment. (pause)
+
+[0:20 — WHAT IT IS]
+The FIFA Cup Companion is an advanced assistant built on the Google Agent Development Kit 2.0. Operating under the Freestyle Track, it features specialized sub-agents working together to analyze rosters, run head-to-head simulations, and manage fantasy squads under budget restrictions. (pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see from our project cover, this companion acts as a unified tournament strategist, delivering real-time simulation, secure data analysis, and budget optimization. (pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture behind the scenes. When a user sends a query, it starts at the User Input node and goes straight to our Security Checkpoint. If a security issue is detected, the workflow routes the query to the Security Violation Handler, immediately blocking it. Safe queries proceed to our main coordinator, the FIFA Orchestrator. Using AgentTools, the orchestrator delegates requests to three specialized sub-agents: the Team Analyst, the Match Simulator, and the Fantasy Manager. The Analyst and Simulator call our custom Python Model Context Protocol server via stdio transport to fetch live team data, rosters, player ratings, and match records. And if you attempt to buy an expensive player for your fantasy squad, the Orchestrator routes to a Human approval node, prompting a budget confirmation dialog. (pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Now, let's see it in action. First, we will query team stats by asking: "Tell me about France's formation and key players". Watch how the orchestrator delegates to the Team Analyst agent. The Analyst calls the MCP server's get_team_roster tool and returns a clean, structured table listing France's formation, counter-attacking tactics, and players like Kylian Mbappe. (pause)
+
+Next, let's try a match simulation. I'll type: "Simulate a match between Argentina and Germany". The query goes to the Match Simulator. It calls get_match_history and simulate_match_odds, outputs the head-to-head history, and generates a realistic match report complete with goal-scorers and minutes. (pause)
+
+Finally, let's test our budget gate. I'll type: "buy Messi". Because Messi is valued at 55 million, which is more than half of my remaining 100 million budget, the workflow halts and displays a budget warning card, asking for my confirmation. I'll type "yes", and you'll see the system successfully deducts the cost and adds Messi to my squad roster. (pause)
+
+[3:00 — SECURITY & MCP]
+To keep our application safe, the Security Checkpoint scrubs emails and phone numbers, checks for prompt injection keywords, blocks sports gambling queries, and outputs a structured JSON audit log for every turn. Meanwhile, our custom stdio-based MCP server isolates data operations, making the agent robust and reliable. (pause)
+
+[3:30 — IMPACT / CLOSE]
+Whether you're a fantasy manager planning a squad, or a casual fan predicting the next big match, the FIFA Cup Companion provides a seamless, secure, and highly interactive sports advisor. Thank you!
