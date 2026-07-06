@@ -22,14 +22,25 @@ Before getting started, make sure you have:
    # Or create .env with GOOGLE_API_KEY=your_key_here
    ```
 3. Install dependencies:
-   ```bash
-   make install
-   ```
+   * **Windows**:
+     ```powershell
+     uv sync
+     ```
+   * **macOS / Linux**:
+     ```bash
+     make install
+     ```
 4. Run the interactive playground UI:
-   ```bash
-   make playground
-   # Open your browser at http://localhost:18081
-   ```
+   * **Windows**: Double-click `playground.bat` or run:
+     ```powershell
+     .\playground.bat
+     ```
+   * **macOS / Linux**:
+     ```bash
+     make playground
+     ```
+   * Open your browser at `http://localhost:18081`
+
 
 ## Architecture
 
@@ -55,16 +66,15 @@ graph TD
 ## How to Run
 
 * **Local Playground UI Mode**:
-  ```bash
-  make playground
-  ```
-  Launches the interactive development interface at `http://localhost:18081`.
+  * **Windows**: Double-click `playground.bat` or run `.\playground.bat`
+  * **macOS / Linux**: `make playground`
+  * Launches the interactive development interface at `http://localhost:18081`.
 
 * **Local Web Server Mode**:
-  ```bash
-  make run
-  ```
-  Runs the local serving engine at `http://localhost:18081`.
+  * **Windows**: Double-click `run.bat` or run `.\run.bat`
+  * **macOS / Linux**: `make run`
+  * Runs the local serving engine at `http://localhost:18081`.
+
 
 ## Sample Test Cases
 

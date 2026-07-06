@@ -23,8 +23,14 @@ os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "False"
 # Initialize model instance with config options
 model_instance = Gemini(
     model=config.model,
-    retry_options=types.HttpRetryOptions(attempts=3),
+    retry_options=types.HttpRetryOptions(
+        attempts=8,
+        initial_delay=5.0,
+        max_delay=60.0,
+    ),
 )
+
+
 
 # Initialize local Stdio MCP Server connection
 fifa_mcp_toolset = McpToolset(
@@ -183,7 +189,13 @@ async def fifa_orchestrator_node(ctx: Context, node_input: str):
             )
             return
         else:
-            user_response = ctx.resume_inputs["approve_purchase"].strip().lower()
+            raw_response = ctx.resume_inputs["approve_purchase"]
+            if isinstance(raw_response, dict):
+                user_response = raw_response.get("response") or list(raw_response.values())[0]
+            else:
+                user_response = raw_response
+            user_response = str(user_response).strip().lower()
+
             player = ctx.state.get("pending_purchase")
             cost = ctx.state.get("pending_cost", 50)
             ctx.state["pending_purchase"] = None
